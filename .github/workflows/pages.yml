@@ -1,0 +1,81 @@
+# Publishes the site to GitHub Pages:
+#   main         -> https://jcloanofficer.com/
+#   Development  -> https://jcloanofficer.com/dev/   (preview, hidden from Google)
+# Runs on every push to either branch.
+
+name: Deploy site (main + dev preview)
+
+on:
+  push:
+    branches: [main, Development]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get main (live site)
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+
+      - name: Get Development (preview)
+        uses: actions/checkout@v4
+        with:
+          ref: Development
+          path: dev-src
+
+      - name: Build /dev preview
+        run: |
+          python3 - <<'PY'
+          import os, re, shutil
+          src, dst = "dev-src", "site/dev"
+          shutil.rmtree(dst, ignore_errors=True)
+          shutil.copytree(src, dst, ignore=shutil.ignore_patterns(".git", ".github", "CNAME"))
+          attr = re.compile(r'((?:href|src|srcset|poster|data-src|action)=["\'])/(?!/)')
+          for root, _, files in os.walk(dst):
+              for name in files:
+                  if not name.endswith((".html", ".css")):
+                      continue
+                  path = os.path.join(root, name)
+                  with open(path, encoding="utf-8") as f:
+                      text = f.read()
+                  text = attr.sub(r"\1/dev/", text)
+                  text = re.sub(r"url\((['\"]?)/(?!/)", r"url(\1/dev/", text)
+                  if name.endswith(".html") and "<head>" in text:
+                      text = text.replace("<head>", '<head>\n  <meta name="robots" content="noindex, nofollow">', 1)
+                  with open(path, "w", encoding="utf-8") as f:
+                      f.write(text)
+          with open("site/robots.txt", encoding="utf-8") as f:
+              robots = f.read()
+          if "Disallow: /dev/" not in robots:
+              robots = robots.replace("Allow: /", "Allow: /\nDisallow: /dev/", 1)
+          with open("site/robots.txt", "w", encoding="utf-8") as f:
+              f.write(robots)
+          PY
+          rm -rf site/.git site/.github
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
