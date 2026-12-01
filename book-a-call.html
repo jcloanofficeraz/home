@@ -137,7 +137,7 @@
     <section class="booking-hero">
       <div class="container">
         <h1 style="font-size:var(--step-4)">Book a Consultation</h1>
-        <p class="lede" style="margin-top:0.85rem; color:var(--ink-soft); font-size:var(--step-1);">Pick a time that works for you. We'll go over your goals and see what loan options may fit your situation — no pressure, no obligation.</p>
+        <p class="lede" style="margin-top:0.85rem; color:var(--ink-soft); font-size:var(--step-1);">Answer a few quick questions, then pick a time that works for you. We'll go over your goals and see what loan options may fit your situation — no pressure, no obligation.</p>
         <p class="hero-meta" style="margin-top:0.9rem; color:var(--ink-faint); font-size:var(--step--1);">Johnny Calderón &nbsp;·&nbsp; Efinity Mortgage &nbsp;·&nbsp; NMLS #2467937</p>
       </div>
     </section>
@@ -145,11 +145,73 @@
     <!-- ============ CALENDLY EMBED ============ -->
     <section class="booking-embed">
       <div class="container">
-        <div class="calendly-shell">
-          <!-- Principio del widget integrado de Calendly -->
-          <div id="calendly-embed" class="calendly-inline-widget" data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
-          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-          <!-- Final del widget integrado de Calendly -->
+        <div class="lead-card">
+          <form id="lead-form" class="lead-form" novalidate data-lang="en" data-form="book_a_call">
+            <h2 class="lead-title">Before we talk, tell me a little about you</h2>
+            <p class="lead-subtitle">It takes less than a minute, so I come to our call ready to help.</p>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-first">First name</label>
+                <input id="lf-first" name="firstName" type="text" autocomplete="given-name" required maxlength="60">
+              </div>
+              <div class="lead-field">
+                <label for="lf-last">Last name</label>
+                <input id="lf-last" name="lastName" type="text" autocomplete="family-name" required maxlength="60">
+              </div>
+            </div>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-phone">Phone</label>
+                <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[\d\s\(\)\+\.]{10,}" placeholder="(480) 555 1234">
+              </div>
+              <div class="lead-field">
+                <label for="lf-email">Email</label>
+                <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </div>
+            </div>
+
+            <fieldset class="lead-group">
+              <legend>Are you a first time home buyer?</legend>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="si" required> Yes</label>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="no"> No</label>
+            </fieldset>
+
+            <fieldset class="lead-group">
+              <legend>What range is your credit score in?</legend>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="lt600" required> Under 600</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="600_699"> 600 to 699</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="700plus"> 700+</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="unknown"> Not sure</label>
+            </fieldset>
+
+            <div class="lead-field">
+              <label for="lf-concern">What worries you about buying a home?</label>
+              <input id="lf-concern" name="concern" type="text" maxlength="300" placeholder="e.g. I'm not sure I have enough for the down payment">
+            </div>
+
+            <!-- Honeypot: invisible to people, bots fill it in -->
+            <div class="lead-hp" aria-hidden="true">
+              <label for="lf-website">Website</label>
+              <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="lead-consent">
+              <input type="checkbox" name="consent" value="yes">
+              <span>By checking this box, I authorize Johnny Calderón and Efinity Mortgage LLC (NMLS 1043983) to contact me by phone call, text message (SMS), and email at the number and email I provided, including through automated systems, about my inquiry and mortgage products. My consent is not a condition of receiving any service. Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. See our <a href="/privacy-policy">Privacy Policy</a>.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary lead-submit">Continue to schedule</button>
+            <p id="lead-form-status" class="lead-form-status" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div id="lead-form-success" class="lead-success" hidden><p></p></div>
+
+          <!-- Calendly shows here after the form is sent (name and email prefilled) -->
+          <div id="lead-calendly" class="lead-calendly" hidden data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1">
+            <div id="calendly-embed" class="calendly-target"></div>
+          </div>
         </div>
 
         <div class="booking-alt">
@@ -275,5 +337,6 @@
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <!-- Height-management script for this page only, see js/booking.js -->
   <script src="/js/booking.js"></script>
+  <script src="/js/lead-form.js"></script>
 </body>
 </html>

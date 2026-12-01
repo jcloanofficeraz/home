@@ -138,7 +138,7 @@
     <section class="booking-hero">
       <div class="container">
         <h1 style="font-size:var(--step-4)">Agenda una Consulta</h1>
-        <p class="lede" style="margin-top:0.85rem; color:var(--ink-soft); font-size:var(--step-1);">Elige el horario que mejor te convenga. Hablaremos sobre tus metas y veremos qué opciones de préstamo pueden ajustarse a tu situación — sin presión, sin compromiso.</p>
+        <p class="lede" style="margin-top:0.85rem; color:var(--ink-soft); font-size:var(--step-1);">Responde unas preguntas rápidas y luego elige el horario que mejor te convenga. Hablaremos sobre tus metas y veremos qué opciones de préstamo pueden ajustarse a tu situación — sin presión, sin compromiso.</p>
         <p class="hero-meta" style="margin-top:0.9rem; color:var(--ink-faint); font-size:var(--step--1);">Johnny Calderón &nbsp;·&nbsp; Efinity Mortgage &nbsp;·&nbsp; NMLS #2467937</p>
       </div>
     </section>
@@ -146,11 +146,73 @@
     <!-- ============ CALENDLY EMBED ============ -->
     <section class="booking-embed">
       <div class="container">
-        <div class="calendly-shell">
-          <!-- Principio del widget integrado de Calendly -->
-          <div id="calendly-embed" class="calendly-inline-widget" data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1" style="min-width:320px;height:700px;"></div>
-          <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
-          <!-- Final del widget integrado de Calendly -->
+        <div class="lead-card">
+          <form id="lead-form" class="lead-form" novalidate data-lang="es" data-form="book_a_call">
+            <h2 class="lead-title">Antes de agendar, cuéntame un poco de ti</h2>
+            <p class="lead-subtitle">Toma menos de un minuto. Así llego a tu llamada sabiendo cómo ayudarte.</p>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-first">Nombre</label>
+                <input id="lf-first" name="firstName" type="text" autocomplete="given-name" required maxlength="60">
+              </div>
+              <div class="lead-field">
+                <label for="lf-last">Apellido</label>
+                <input id="lf-last" name="lastName" type="text" autocomplete="family-name" required maxlength="60">
+              </div>
+            </div>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-phone">Teléfono</label>
+                <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[\d\s\(\)\+\.]{10,}" placeholder="(480) 555 1234">
+              </div>
+              <div class="lead-field">
+                <label for="lf-email">Correo electrónico</label>
+                <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </div>
+            </div>
+
+            <fieldset class="lead-group">
+              <legend>¿Eres primer comprador?</legend>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="si" required> Sí</label>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="no"> No</label>
+            </fieldset>
+
+            <fieldset class="lead-group">
+              <legend>¿En qué rango está tu puntaje de crédito?</legend>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="lt600" required> Menos de 600</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="600_699"> 600 a 699</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="700plus"> 700 o más</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="unknown"> No lo sé</label>
+            </fieldset>
+
+            <div class="lead-field">
+              <label for="lf-concern">¿Qué te preocupa de comprar casa?</label>
+              <input id="lf-concern" name="concern" type="text" maxlength="300" placeholder="Ej. no sé si me alcanza para el pago inicial">
+            </div>
+
+            <!-- Honeypot: invisible para personas, los bots lo llenan -->
+            <div class="lead-hp" aria-hidden="true">
+              <label for="lf-website">Website</label>
+              <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="lead-consent">
+              <input type="checkbox" name="consent" value="yes">
+              <span>Al marcar esta casilla, autorizo a Johnny Calderón y a Efinity Mortgage LLC (NMLS 1043983) a contactarme por llamada, mensaje de texto (SMS) y correo electrónico al número y correo que proporcioné, incluso mediante sistemas automatizados, sobre mi consulta y productos hipotecarios. Mi consentimiento no es condición para recibir ningún servicio. Pueden aplicar tarifas de mensajes y datos. La frecuencia de mensajes varía. Responde STOP para cancelar o HELP para ayuda. Consulta nuestra <a href="/es/politica-de-privacidad">Política de Privacidad</a>.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary lead-submit">Continuar para agendar</button>
+            <p id="lead-form-status" class="lead-form-status" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div id="lead-form-success" class="lead-success" hidden><p></p></div>
+
+          <!-- Calendly aparece aquí después de enviar el formulario (nombre y correo ya llenos) -->
+          <div id="lead-calendly" class="lead-calendly" hidden data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1">
+            <div id="calendly-embed" class="calendly-target"></div>
+          </div>
         </div>
 
         <div class="booking-alt">
@@ -276,5 +338,6 @@
   <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
   <!-- Script de manejo de altura para esta página, ver js/booking.js -->
   <script src="/js/booking.js"></script>
+  <script src="/js/lead-form.js"></script>
 </body>
 </html>

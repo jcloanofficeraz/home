@@ -110,3 +110,38 @@ if (lightboxOverlay && lightboxContent && lightboxClose) {
     if (e.key === 'Escape') closeLightbox();
   });
 }
+
+/* =========================================================
+   Floating WhatsApp button (every page) + click tracking
+   ========================================================= */
+(function () {
+  var WHATSAPP_NUMBER = '14807403626'; // country code + number, digits only
+  var isEs = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var message = isEs
+    ? 'Hola Johnny, vi tu página y tengo una pregunta sobre comprar casa.'
+    : 'Hi Johnny, I saw your website and have a question about buying a home.';
+
+  var a = document.createElement('a');
+  a.className = 'wa-float';
+  a.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(message);
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  a.setAttribute('aria-label', isEs ? 'Escríbeme por WhatsApp' : 'Message me on WhatsApp');
+  a.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>' +
+    (isEs ? 'Escríbeme' : 'Text me') + '</span>';
+  document.body.appendChild(a);
+
+  function track(name) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, { page_location: location.href });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1) track('click_whatsapp');
+    else if (href.indexOf('tel:') === 0) track('click_phone');
+    else if (href.indexOf('calendly.com') !== -1) track('click_calendly');
+  });
+})();
