@@ -180,11 +180,12 @@
     <section class="hero">
       <div class="container">
         <div class="hero-copy">
-          <h1>Oficial de Préstamos Hipotecarios en Arizona y Texas</h1>
-          <p class="lede">Ya sea que estés comprando tu primera casa, explorando asistencia para el pago inicial, o planeando tu próximo paso, estoy aquí para ayudarte a entender tus opciones.</p>
+          <p class="hero-eyebrow">Oficial de Préstamos Hipotecarios en Arizona y Texas</p>
+          <h1>El camino a tu casa, sin rodeos.</h1>
+          <p class="lede">Descubre en 10 minutos qué programa te conviene.</p>
           <p class="hero-meta">Johnny Calderón &nbsp;·&nbsp; Efinity Mortgage &nbsp;·&nbsp; NMLS #2467937</p>
           <div class="hero-cta">
-            <a href="/es/agendar-llamada" class="btn btn-primary">Agenda una Consulta</a>
+            <a href="#empezar" class="btn btn-primary">Descubre Tu Programa</a>
             <a href="#programas-de-prestamo" class="btn btn-secondary">Explora los Programas de Préstamo</a>
           </div>
         </div>
@@ -295,6 +296,21 @@
             <p>Financiamiento estructurado según el tiempo de construcción de tu casa.</p>
             <a class="text-link" href="/es/prestamos/construccion">Aprende Más Sobre los Préstamos de Construcción</a>
           </div>
+          <div class="program-card">
+            <h3>Préstamos con ITIN</h3>
+            <p>Opciones para comprar casa si declaras impuestos con ITIN.</p>
+            <a class="text-link" href="/es/prestamos/itin">Aprende Más Sobre los Préstamos con ITIN</a>
+          </div>
+          <div class="program-card">
+            <h3>Refinanciar</h3>
+            <p>Baja tu pago, cambia tu plazo o usa el valor acumulado de tu casa.</p>
+            <a class="text-link" href="/es/refinanciar">Aprende Más Sobre Refinanciar</a>
+          </div>
+          <div class="program-card program-card-cta">
+            <h3>¿No sabes cuál te conviene?</h3>
+            <p>Responde unas preguntas y te digo cuál programa va contigo.</p>
+            <a class="text-link" href="#empezar">Descubre tu programa &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -399,19 +415,83 @@
         </div>
       </div>
     </section>
-  </main>
+    <!-- ============ FORMULARIO ============ -->
+    <section id="empezar" class="lead-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Descubre qué programa te conviene</h2>
+          <p>Responde unas preguntas rápidas y luego escoge la hora de tu llamada. Sin presión, sin compromiso.</p>
+        </div>
+        <div class="lead-card">
+          <form id="lead-form" class="lead-form" novalidate data-lang="es" data-form="home">
 
-  <!-- ============ LLAMADA A LA ACCIÓN FINAL ============ -->
-  <section class="final-cta">
-    <div class="container">
-      <h2>¿Listo para Explorar Tus Opciones de Préstamo Hipotecario?</h2>
-      <p>Hablemos sobre tus metas y veamos qué opciones pueden estar disponibles para tu situación.</p>
-      <div class="hero-cta">
-        <a href="/es/agendar-llamada" class="btn btn-primary">Agenda una Consulta</a>
-        <a href="/es/contacto" class="btn btn-secondary">Contáctame</a>
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-first">Nombre</label>
+                <input id="lf-first" name="firstName" type="text" autocomplete="given-name" required maxlength="60">
+              </div>
+              <div class="lead-field">
+                <label for="lf-last">Apellido</label>
+                <input id="lf-last" name="lastName" type="text" autocomplete="family-name" required maxlength="60">
+              </div>
+            </div>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-phone">Teléfono</label>
+                <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[\d\s\(\)\+\.]{10,}" placeholder="(480) 555 1234">
+              </div>
+              <div class="lead-field">
+                <label for="lf-email">Correo electrónico</label>
+                <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </div>
+            </div>
+
+            <fieldset class="lead-group">
+              <legend>¿Eres primer comprador?</legend>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="si" required> Sí</label>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="no"> No</label>
+            </fieldset>
+
+            <fieldset class="lead-group">
+              <legend>¿En qué rango está tu puntaje de crédito?</legend>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="lt600" required> Menos de 600</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="600_699"> 600 a 699</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="700plus"> 700 o más</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="unknown"> No lo sé</label>
+            </fieldset>
+
+            <div class="lead-field">
+              <label for="lf-concern">¿Qué te preocupa de comprar casa?</label>
+              <input id="lf-concern" name="concern" type="text" maxlength="300" placeholder="Ej. no sé si me alcanza para el pago inicial">
+            </div>
+
+            <!-- Honeypot: invisible para personas, los bots lo llenan -->
+            <div class="lead-hp" aria-hidden="true">
+              <label for="lf-website">Website</label>
+              <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="lead-consent">
+              <input type="checkbox" name="consent" value="yes">
+              <span>Al marcar esta casilla, autorizo a Johnny Calderón y a Efinity Mortgage LLC (NMLS 1043983) a contactarme por llamada, mensaje de texto (SMS) y correo electrónico al número y correo que proporcioné, incluso mediante sistemas automatizados, sobre mi consulta y productos hipotecarios. Mi consentimiento no es condición para recibir ningún servicio. Pueden aplicar tarifas de mensajes y datos. La frecuencia de mensajes varía. Responde STOP para cancelar o HELP para ayuda. Consulta nuestra <a href="/es/politica-de-privacidad">Política de Privacidad</a>.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary lead-submit">Continuar para agendar</button>
+            <p id="lead-form-status" class="lead-form-status" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div id="lead-form-success" class="lead-success" hidden><p></p></div>
+
+          <!-- Calendly aparece aquí después de enviar el formulario (nombre y correo ya llenos) -->
+          <div id="lead-calendly" class="lead-calendly" hidden data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1">
+            <div id="calendly-embed" class="calendly-target"></div>
+          </div>
+        </div>
+        <p class="lead-trust">Solo uso tus datos para darle seguimiento a tu consulta. Johnny Calderón &middot; NMLS #2467937 &middot; Efinity Mortgage NMLS #1043983</p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ============ PIE DE PÁGINA ============ -->
   <footer class="site-footer">
@@ -524,5 +604,6 @@
   </footer>
 
   <script src="/js/main.js"></script>
+  <script src="/js/lead-form.js"></script>
 </body>
 </html>

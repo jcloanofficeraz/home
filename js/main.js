@@ -110,3 +110,55 @@ if (lightboxOverlay && lightboxContent && lightboxClose) {
     if (e.key === 'Escape') closeLightbox();
   });
 }
+
+/* =========================================================
+   Floating contact button (every page) + click tracking
+   Spanish pages: WhatsApp. English pages: text message (SMS).
+   On a computer, English pages link to the contact page
+   (most computers can't send a text).
+   ========================================================= */
+(function () {
+  var PHONE = '14807403626'; // country code + number, digits only
+  var isEs = (document.documentElement.lang || '').toLowerCase().indexOf('es') === 0;
+  var isPhone = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  var a = document.createElement('a');
+  if (isEs) {
+    var msgEs = 'Hola Johnny, vi tu página y tengo una pregunta sobre comprar casa.';
+    a.className = 'wa-float';
+    a.href = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(msgEs);
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.setAttribute('aria-label', 'Escríbeme por WhatsApp');
+    a.innerHTML = '<i class="fa-brands fa-whatsapp" aria-hidden="true"></i><span>Escríbeme</span>';
+  } else if (isPhone) {
+    var msgEn = 'Hi Johnny, I saw your website and have a question about buying a home.';
+    a.className = 'wa-float sms-float';
+    // "?&body=" works on both iPhone and Android
+    a.href = 'sms:+' + PHONE + '?&body=' + encodeURIComponent(msgEn);
+    a.setAttribute('aria-label', 'Text me');
+    a.innerHTML = '<i class="fa-solid fa-comment-sms" aria-hidden="true"></i><span>Text me</span>';
+  } else {
+    a.className = 'wa-float sms-float';
+    var base = location.pathname.indexOf('/dev/') === 0 ? '/dev' : ''; // keeps the /dev preview inside /dev
+    a.href = base + '/contact';
+    a.setAttribute('aria-label', 'Contact me');
+    a.innerHTML = '<i class="fa-solid fa-comment-sms" aria-hidden="true"></i><span>Contact me</span>';
+  }
+  document.body.appendChild(a);
+
+  function track(name) {
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', name, { page_location: location.href });
+    }
+  }
+  document.addEventListener('click', function (e) {
+    var link = e.target.closest ? e.target.closest('a') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.indexOf('wa.me') !== -1) track('click_whatsapp');
+    else if (href.indexOf('sms:') === 0) track('click_sms');
+    else if (href.indexOf('tel:') === 0) track('click_phone');
+    else if (href.indexOf('calendly.com') !== -1) track('click_calendly');
+  });
+})();

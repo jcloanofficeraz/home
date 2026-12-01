@@ -181,11 +181,12 @@
     <section class="hero">
       <div class="container">
         <div class="hero-copy">
-          <h1>Mortgage Loan Officer in Arizona &amp; Texas</h1>
-          <p class="lede">Whether you're buying your first home, exploring down payment assistance, or planning your next move, I'm here to help you understand your options.</p>
+          <p class="hero-eyebrow">Mortgage Loan Officer in Arizona &amp; Texas</p>
+          <h1>Your home, my commitment.</h1>
+          <p class="lede">Find out in 10 minutes which program is right for you.</p>
           <p class="hero-meta">Johnny Calderón &nbsp;·&nbsp; Efinity Mortgage &nbsp;·&nbsp; NMLS #2467937</p>
           <div class="hero-cta">
-            <a href="/book-a-call" class="btn btn-primary">Book a Consultation</a>
+            <a href="#get-started" class="btn btn-primary">Find Your Program</a>
             <a href="#loan-programs" class="btn btn-secondary">Explore Loan Programs</a>
           </div>
         </div>
@@ -296,6 +297,21 @@
             <p>Financing built around the timeline of a new home build.</p>
             <a class="text-link" href="/loans/construction">Learn More About Construction Loans</a>
           </div>
+          <div class="program-card">
+            <h3>ITIN Home Loans</h3>
+            <p>Homeownership options for buyers who file taxes with an ITIN.</p>
+            <a class="text-link" href="/loans/itin">Learn More About ITIN Loans</a>
+          </div>
+          <div class="program-card">
+            <h3>Refinance</h3>
+            <p>Lower your payment, change your term, or access your equity.</p>
+            <a class="text-link" href="/refinance">Learn More About Refinancing</a>
+          </div>
+          <div class="program-card program-card-cta">
+            <h3>Not sure which one fits?</h3>
+            <p>Answer a few questions and I will point you to the right program.</p>
+            <a class="text-link" href="#get-started">Find your program &rarr;</a>
+          </div>
         </div>
       </div>
     </section>
@@ -400,19 +416,83 @@
         </div>
       </div>
     </section>
-  </main>
+    <!-- ============ LEAD FORM ============ -->
+    <section id="get-started" class="lead-section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Find out which program fits you</h2>
+          <p>Answer a few quick questions, then pick a time for your call. No pressure, no obligation.</p>
+        </div>
+        <div class="lead-card">
+          <form id="lead-form" class="lead-form" novalidate data-lang="en" data-form="home">
 
-  <!-- ============ FINAL CTA ============ -->
-  <section class="final-cta">
-    <div class="container">
-      <h2>Ready to Explore Your Home Loan Options?</h2>
-      <p>Let's talk about your goals and see what options may be available for your situation.</p>
-      <div class="hero-cta">
-        <a href="/book-a-call" class="btn btn-primary">Book a Consultation</a>
-        <a href="/contact" class="btn btn-secondary">Contact Me</a>
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-first">First name</label>
+                <input id="lf-first" name="firstName" type="text" autocomplete="given-name" required maxlength="60">
+              </div>
+              <div class="lead-field">
+                <label for="lf-last">Last name</label>
+                <input id="lf-last" name="lastName" type="text" autocomplete="family-name" required maxlength="60">
+              </div>
+            </div>
+
+            <div class="lead-row">
+              <div class="lead-field">
+                <label for="lf-phone">Phone</label>
+                <input id="lf-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required pattern="[\d\s\(\)\+\.]{10,}" placeholder="(480) 555 1234">
+              </div>
+              <div class="lead-field">
+                <label for="lf-email">Email</label>
+                <input id="lf-email" name="email" type="email" autocomplete="email" required maxlength="120">
+              </div>
+            </div>
+
+            <fieldset class="lead-group">
+              <legend>Are you a first time home buyer?</legend>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="si" required> Yes</label>
+              <label class="lead-radio"><input type="radio" name="firstTimeBuyer" value="no"> No</label>
+            </fieldset>
+
+            <fieldset class="lead-group">
+              <legend>What range is your credit score in?</legend>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="lt600" required> Under 600</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="600_699"> 600 to 699</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="700plus"> 700+</label>
+              <label class="lead-radio"><input type="radio" name="creditRange" value="unknown"> Not sure</label>
+            </fieldset>
+
+            <div class="lead-field">
+              <label for="lf-concern">What worries you about buying a home?</label>
+              <input id="lf-concern" name="concern" type="text" maxlength="300" placeholder="e.g. I'm not sure I have enough for the down payment">
+            </div>
+
+            <!-- Honeypot: invisible to people, bots fill it in -->
+            <div class="lead-hp" aria-hidden="true">
+              <label for="lf-website">Website</label>
+              <input id="lf-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+
+            <label class="lead-consent">
+              <input type="checkbox" name="consent" value="yes">
+              <span>By checking this box, I authorize Johnny Calderón and Efinity Mortgage LLC (NMLS 1043983) to contact me by phone call, text message (SMS), and email at the number and email I provided, including through automated systems, about my inquiry and mortgage products. My consent is not a condition of receiving any service. Message and data rates may apply. Message frequency varies. Reply STOP to opt out or HELP for help. See our <a href="/privacy-policy">Privacy Policy</a>.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary lead-submit">Continue to schedule</button>
+            <p id="lead-form-status" class="lead-form-status" role="alert" aria-live="polite"></p>
+          </form>
+
+          <div id="lead-form-success" class="lead-success" hidden><p></p></div>
+
+          <!-- Calendly shows here after the form is sent (name and email prefilled) -->
+          <div id="lead-calendly" class="lead-calendly" hidden data-url="https://calendly.com/johnny-calderon-efinitymortgage/book-call?hide_gdpr_banner=1">
+            <div id="calendly-embed" class="calendly-target"></div>
+          </div>
+        </div>
+        <p class="lead-trust">I only use your information to follow up on your request. Johnny Calderón &middot; NMLS #2467937 &middot; Efinity Mortgage NMLS #1043983</p>
       </div>
-    </div>
-  </section>
+    </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="site-footer">
@@ -525,5 +605,6 @@
   </footer>
 
   <script src="/js/main.js"></script>
+  <script src="/js/lead-form.js"></script>
 </body>
 </html>
