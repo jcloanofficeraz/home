@@ -1178,6 +1178,9 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 }
 .wa-float:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22); color: #fff; }
 .wa-float i { font-size: 1.35rem; }
+/* English pages: text message button in the brand color */
+.wa-float.sms-float { background: var(--accent); }
+.wa-float.sms-float:hover { background: var(--accent-hover); }
 @media (max-width: 600px) {
   .wa-float { padding: 0.85rem; }
   .wa-float span { display: none; }
