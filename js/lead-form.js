@@ -107,6 +107,14 @@
     if (!box) return;
     box.hidden = false;
     var target = box.querySelector(".calendly-target");
+    // Grow the widget to fit Calendly's content (no inner scrollbar)
+    window.addEventListener("message", function (ev) {
+      if (typeof ev.origin !== "string" || ev.origin.indexOf("calendly.com") === -1) return;
+      var d = ev.data;
+      if (d && d.event === "calendly.page_height" && d.payload && d.payload.height) {
+        target.style.height = parseInt(d.payload.height, 10) + "px";
+      }
+    });
     var init = function () {
       window.Calendly.initInlineWidget({
         url: box.getAttribute("data-url"),
