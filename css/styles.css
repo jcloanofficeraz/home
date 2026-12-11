@@ -1042,10 +1042,11 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 .lead-title { margin: 0 0 0.35rem; font-family: var(--font-display); }
 .lead-subtitle { margin: 0 0 1.5rem; color: var(--ink-soft); }
 
-.lead-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.lead-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1rem; }
 @media (max-width: 600px) { .lead-row { grid-template-columns: 1fr; gap: 0; } }
 
 .lead-field { display: flex; flex-direction: column; margin-bottom: 1rem; }
+.lead-field input { width: 100%; min-width: 0; box-sizing: border-box; }
 .lead-field label,
 .lead-group legend { font-weight: 600; margin-bottom: 0.4rem; color: var(--ink); }
 .lead-field input {
@@ -1195,3 +1196,77 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
   color: var(--accent);
   margin-bottom: 0.85rem;
 }
+
+/* =========================================================
+   Free homebuyer guide (guia-gratis / free-homebuyer-guide)
+   ========================================================= */
+.guide-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.guide-grid {
+  display: grid;
+  gap: clamp(1.75rem, 4vw, 3rem);
+  align-items: start;
+}
+.guide-grid { grid-template-areas: "intro" "card" "details"; }
+.guide-intro { grid-area: intro; }
+.guide-card { grid-area: card; }
+.guide-details { grid-area: details; }
+@media (min-width: 960px) {
+  .guide-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "intro card" "details card";
+    grid-template-rows: auto 1fr;
+  }
+}
+.guide-intro h1 { font-size: var(--step-4); line-height: 1.08; margin: 0; }
+.guide-intro .lede { margin-top: 0.85rem; color: var(--ink-soft); font-size: var(--step-1); }
+.guide-cover {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  margin: 0 0 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 18px 40px rgba(24, 33, 58, 0.22);
+  transform: rotate(-2deg);
+}
+.guide-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+.guide-list li { position: relative; padding-left: 1.9rem; }
+.guide-list li::before {
+  content: "";
+  position: absolute; left: 0; top: 0.28rem;
+  width: 1.1rem; height: 1.1rem; border-radius: 50%;
+  background: var(--accent-soft);
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+.guide-list li::after {
+  content: "";
+  position: absolute; left: 0.38rem; top: 0.48rem;
+  width: 0.32rem; height: 0.55rem;
+  border: solid var(--accent); border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.guide-card { margin: 0; width: 100%; max-width: none; min-width: 0; }
+@media (min-width: 960px) { .guide-card { position: sticky; top: 6.5rem; } }
+.guide-card .lead-trust { margin-top: 1.25rem; }
+.guide-download { text-align: center; }
+.guide-download .btn { display: inline-flex; }
+.guide-talk { margin: 1rem 0 0; color: var(--ink-soft); }
+.guide-talk a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+
+/* Home: free guide band */
+.guide-band { background: #18213A; color: #fff; padding-block: clamp(2.25rem, 5vw, 3.5rem); }
+.guide-band-inner {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  align-items: center;
+}
+@media (min-width: 760px) { .guide-band-inner { grid-template-columns: 170px minmax(0, 1fr) auto; } }
+.guide-band img {
+  width: 140px; height: auto; border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+  transform: rotate(-3deg);
+}
+.guide-band .hero-eyebrow { color: #F7955B; margin-bottom: 0.4rem; }
+.guide-band h2 { color: #fff; margin: 0; font-size: var(--step-2); }
+.guide-band p { color: #C9D3E1; margin: 0.5rem 0 0; max-width: 52ch; }
+.guide-band .btn { background: #F06A35; border-color: #F06A35; color: #fff; white-space: nowrap; }
+.guide-band .btn:hover { background: #d9592a; border-color: #d9592a; color: #fff; }
