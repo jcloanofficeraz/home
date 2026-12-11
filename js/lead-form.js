@@ -86,7 +86,23 @@
             : T.success(payload.firstName);
           ok.hidden = false;
         }
-        showCalendly(payload);
+        var dl = form.getAttribute("data-download");
+        if (dl) {
+          var dlBox = document.getElementById("lead-download");
+          if (dlBox) {
+            dlBox.hidden = false;
+            var a = dlBox.querySelector("a");
+            if (a) a.href = dl;
+            if (typeof window.gtag === "function") {
+              a.addEventListener("click", function () {
+                window.gtag("event", "guide_download", { language: lang });
+              });
+            }
+            dlBox.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+        } else {
+          showCalendly(payload);
+        }
       })
       .catch(function () {
         if (btn) { btn.disabled = false; btn.textContent = btnText; }
