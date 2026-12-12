@@ -1277,3 +1277,6 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 
 /* Keep scrolled-to messages clear of the sticky header */
 .lead-success, .lead-calendly, .guide-download { scroll-margin-top: 7rem; }
+
+/* Home hero: short promise under the subtitle */
+.hero-goal { margin-top: 0.6rem; color: var(--ink-soft); max-width: 46ch; }
