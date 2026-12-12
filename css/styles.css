@@ -1246,6 +1246,10 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 }
 .guide-card { margin: 0; width: 100%; max-width: none; min-width: 0; }
 @media (min-width: 960px) { .guide-card { position: sticky; top: 6.5rem; } }
+/* Once the calendar is showing, the card is too tall to stay pinned */
+.guide-card:has(.lead-calendly:not([hidden])) { position: static; }
+.guide-download { margin-bottom: 0.5rem; }
+.guide-card .lead-calendly { margin-top: 0.5rem; }
 .guide-card .lead-trust { margin-top: 1.25rem; }
 .guide-download { text-align: center; }
 .guide-download .btn { display: inline-flex; }
@@ -1270,3 +1274,9 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 .guide-band p { color: #C9D3E1; margin: 0.5rem 0 0; max-width: 52ch; }
 .guide-band .btn { background: #F06A35; border-color: #F06A35; color: #fff; white-space: nowrap; }
 .guide-band .btn:hover { background: #d9592a; border-color: #d9592a; color: #fff; }
+
+/* Keep scrolled-to messages clear of the sticky header */
+.lead-success, .lead-calendly, .guide-download { scroll-margin-top: 7rem; }
+
+/* Home hero: short promise under the subtitle */
+.hero-goal { margin-top: 0.6rem; color: var(--ink-soft); max-width: 46ch; }

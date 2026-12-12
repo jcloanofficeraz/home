@@ -20,12 +20,30 @@
   var T = {
     es: {
       sending: "Enviando...",
-      error: "No pudimos enviar tu información. Intenta de nuevo o llámame al ",
+      fields: {
+        firstName: "Escribe tu nombre.",
+        lastName: "Escribe tu apellido.",
+        phone: "Revisa tu teléfono: deben ser 10 dígitos, por ejemplo 480 555 1234.",
+        email: "Revisa tu correo: debe ser como nombre@gmail.com.",
+        firstTimeBuyer: "Dinos si eres primer comprador.",
+        creditRange: "Elige el rango de tu crédito (si no sabes, marca \u201cNo lo sé\u201d)."
+      },
+      fallbackGuide: "Tu guía está lista para descargar. Si quieres que te contacte, escríbeme o llámame al ",
+      fallbackBook: "Escoge aquí el día y la hora para tu llamada. Si prefieres, llámame al ",
       success: function (n) { return "¡Listo, " + n + "! Ya recibí tu información. Ahora escoge el día y la hora que mejor te quede."; }
     },
     en: {
       sending: "Sending...",
-      error: "We couldn't send your information. Please try again or call me at ",
+      fields: {
+        firstName: "Please enter your first name.",
+        lastName: "Please enter your last name.",
+        phone: "Please check your phone number: it should have 10 digits, like 480 555 1234.",
+        email: "Please check your email: it should look like name@gmail.com.",
+        firstTimeBuyer: "Let us know if you are a first time buyer.",
+        creditRange: "Pick your credit range (if you are not sure, choose \u201cNot sure\u201d)."
+      },
+      fallbackGuide: "Your guide is ready to download. If you want me to reach out, text or call me at ",
+      fallbackBook: "Pick the day and time for your call below. You can also call me at ",
       success: function (n) { return "You're all set, " + n + "! I got your information. Now pick the day and time that works best for you."; }
     }
   }[lang];
@@ -65,7 +83,12 @@
     })
       .then(function (r) {
         return r.json().catch(function () { return {}; }).then(function (j) {
-          if (!r.ok || !j.ok) throw new Error("send_failed");
+          if (!r.ok || !j.ok) {
+            var err = new Error("send_failed");
+            err.status = r.status;
+            err.info = j || {};
+            throw err;
+          }
         });
       })
       .then(function () {
@@ -98,27 +121,79 @@
                 window.gtag("event", "guide_download", { language: lang });
               });
             }
-            dlBox.scrollIntoView({ behavior: "smooth", block: "center" });
           }
+          showCalendly(payload, true);
+          var okCard = document.getElementById("lead-form-success");
+          if (okCard) okCard.scrollIntoView({ behavior: "smooth", block: "start" });
         } else {
           showCalendly(payload);
         }
       })
-      .catch(function () {
+      .catch(function (err) {
         if (btn) { btn.disabled = false; btn.textContent = btnText; }
-        if (statusEl) {
-          statusEl.className = "lead-form-status is-error";
-          statusEl.innerHTML = "";
-          statusEl.appendChild(document.createTextNode(T.error));
-          var a = document.createElement("a");
-          a.href = "tel:+14807403626";
-          a.textContent = "480-740-3626";
-          statusEl.appendChild(a);
+        var info = (err && err.info) || {};
+        var fields = info.fields || [];
+
+        // 1) Something the person can fix: say exactly what and where
+        if (info.error === "validation" && fields.length) {
+          var msgs = fields.map(function (f) { return T.fields[f]; }).filter(Boolean);
+          showStatus(msgs.join(" "), false);
+          var first = form.querySelector('[name="' + fields[0] + '"]');
+          if (first) first.focus();
+          return;
+        }
+
+        // 2) Problem on our side: don't block the person
+        track("lead_error", { form_name: formName, reason: info.error || ("http_" + (err && err.status || "network")) });
+        var dl = form.getAttribute("data-download");
+        form.hidden = true;
+        if (dl) {
+          var dlBox = document.getElementById("lead-download");
+          if (dlBox) {
+            dlBox.hidden = false;
+            var a = dlBox.querySelector("a");
+            if (a) a.href = dl;
+          }
+          showNote(T.fallbackGuide);
+          showCalendly(payload, true);
+        } else {
+          showNote(T.fallbackBook);
+          showCalendly(payload);
         }
       });
   });
 
-  function showCalendly(p) {
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
+
+  function showStatus(text, withPhone) {
+    if (!statusEl) return;
+    statusEl.className = "lead-form-status is-error";
+    statusEl.innerHTML = "";
+    statusEl.appendChild(document.createTextNode(text));
+    if (withPhone) appendPhone(statusEl);
+  }
+
+  function showNote(text) {
+    var ok = document.getElementById("lead-form-success");
+    if (!ok) return;
+    var p = ok.querySelector("p");
+    p.innerHTML = "";
+    p.appendChild(document.createTextNode(text));
+    appendPhone(p);
+    p.appendChild(document.createTextNode("."));
+    ok.hidden = false;
+  }
+
+  function appendPhone(el) {
+    var a = document.createElement("a");
+    a.href = "tel:+14807403626";
+    a.textContent = "480-740-3626";
+    el.appendChild(a);
+  }
+
+  function showCalendly(p, noScroll) {
     var box = document.getElementById("lead-calendly");
     if (!box) return;
     box.hidden = false;
@@ -152,7 +227,9 @@
       s.onload = init;
       document.head.appendChild(s);
     }
-    var card = document.getElementById("lead-form-success") || box;
-    card.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (!noScroll) {
+      var card = document.getElementById("lead-form-success") || box;
+      card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   }
 })();
