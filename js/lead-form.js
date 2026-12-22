@@ -100,6 +100,12 @@
             credit_range: payload.creditRange
           });
         }
+        // Guide pages: go to the thank you page (js/guide-thanks.js)
+        var next = form.getAttribute("data-thanks");
+        if (next) {
+          goToThanks(next, payload);
+          return;
+        }
         form.hidden = true;
         var ok = document.getElementById("lead-form-success");
         if (ok) {
@@ -161,6 +167,23 @@
           showCalendly(payload);
         }
       });
+  });
+
+  // Name and email travel in sessionStorage, never in the URL
+  function goToThanks(path, p) {
+    try {
+      sessionStorage.setItem("jcGuideLead", JSON.stringify({
+        firstName: p.firstName, lastName: p.lastName, email: p.email
+      }));
+    } catch (e) { /* the page still works without the name */ }
+    var base = location.pathname.indexOf("/dev/") === 0 ? "/dev" : ""; // keeps the /dev preview inside /dev
+    // Short pause so Analytics can send generate_lead before leaving
+    setTimeout(function () { location.href = base + path; }, 300);
+  }
+
+  // Coming back with the browser's Back button: make the form usable again
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted && btn) { btn.disabled = false; btn.textContent = btnText; }
   });
 
   function track(name, params) {
