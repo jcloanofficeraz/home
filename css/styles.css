@@ -1280,3 +1280,34 @@ details.event-card.past-event[open] .details-chevron { transform: rotate(180deg)
 
 /* Home hero: short promise under the subtitle */
 .hero-goal { margin-top: 0.6rem; color: var(--ink-soft); max-width: 46ch; }
+
+/* =========================================================
+   Guide thank you page (es/gracias-guia, guide-thank-you)
+   ========================================================= */
+.thanks-hero { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.thanks-grid { display: grid; gap: 2rem clamp(2rem, 5vw, 4rem); align-items: center; }
+.thanks-grid .guide-cover { width: 170px; margin: 0; }
+.thanks-hero h1 { font-size: var(--step-4); line-height: 1.08; overflow-wrap: anywhere; }
+.thanks-hero .lede { margin: 0.85rem 0 1.75rem; color: var(--ink-soft); font-size: var(--step-1); max-width: 46ch; }
+.thanks-live { background: #18213A; color: #fff; padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.thanks-live-inner { display: grid; gap: 2rem 4rem; align-items: center; }
+.thanks-live h2 { color: #fff; font-size: var(--step-3); line-height: 1.2; max-width: 24ch; }
+.thanks-live p { color: #C9D3E1; margin-top: 0.85rem; max-width: 54ch; }
+.thanks-live .btn { background: #F06A35; color: #18213A; margin-top: 1.75rem; }
+.thanks-live .btn:hover { background: #F7955B; }
+.thanks-live .btn i { font-size: 1.1rem; }
+.thanks-qr { display: none; text-align: center; }
+.thanks-qr img { width: 180px; border-radius: 8px; }
+.thanks-qr img, .thanks-qr p { margin-inline: auto; }
+.thanks-qr p { font-size: var(--step--1); margin-top: 0.75rem; max-width: 180px; }
+.thanks-call { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.thanks-call h2 { font-size: var(--step-2); }
+.thanks-call p { margin: 0.6rem 0 1.5rem; color: var(--ink-soft); max-width: 54ch; }
+.thanks-call [hidden] { display: none; }
+@media (min-width: 760px) {
+  .thanks-grid { grid-template-columns: auto minmax(0, 1fr); }
+  .thanks-grid .guide-cover { width: 260px; }
+  .thanks-live-inner { grid-template-columns: 260px minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 4rem); }
+  .thanks-qr { display: block; order: -1; } /* left side: the floating button would cover it on the right */
+}
+@media (max-width: 600px) { .thanks-hero .btn, .thanks-live .btn, .thanks-call .btn { width: 100%; } }
